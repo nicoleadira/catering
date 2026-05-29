@@ -1,4 +1,4 @@
-package com.example.hospitalityandcatering.screens.splash
+package com.example.hospitalityandcatering.ui.screens
 
 import android.view.animation.OvershootInterpolator
 import androidx.compose.animation.core.Animatable
@@ -27,7 +27,6 @@ fun SplashScreen(navController: NavHostController) {
         Animatable(0f)
     }
 
-    // AnimationEffect
     LaunchedEffect(key1 = true) {
         scale.animateTo(
             targetValue = 0.7f,
@@ -43,16 +42,14 @@ fun SplashScreen(navController: NavHostController) {
         }
     }
 
-    // Image
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.fillMaxSize()
     ) {
         Image(
-            painter = painterResource(id = R.drawable.ic_launcher_foreground),
+            painter = painterResource(id = R.drawable.ic_hospitality_logo),
             contentDescription = "Logo",
             modifier = Modifier.scale(scale.value).size(200.dp)
         )
-        Text(text = "Hospitality & Catering")
     }
 }

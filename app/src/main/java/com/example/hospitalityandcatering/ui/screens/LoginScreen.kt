@@ -1,4 +1,4 @@
-package com.example.hospitalityandcatering.screens.login
+package com.example.hospitalityandcatering.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import com.example.hospitalityandcatering.navigation.ROUTE_HOME
 
 @Composable
 fun LoginScreen(navController: NavHostController) {
@@ -18,7 +19,9 @@ fun LoginScreen(navController: NavHostController) {
         verticalArrangement = Arrangement.Center
     ) {
         Text(text = "Login Screen")
-        Button(onClick = { /* TODO: Navigate to Home */ }) {
+        Button(onClick = { 
+            navController.navigate(ROUTE_HOME) 
+        }) {
             Text(text = "Go to Home")
         }
     }
