@@ -8,7 +8,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.hospitalityandcatering.ui.screens.LoginScreen
 import com.example.hospitalityandcatering.ui.screens.SplashScreen
-import com.example.hospitalityandcatering.ui.screens.HomeScreen
+import com.example.hospitalityandcatering.ui.screens.RegisterScreen
+import com.example.hospitalityandcatering.ui.screens.DashboardScreen
 
 @Composable
 fun AppNavHost(
@@ -27,8 +28,11 @@ fun AppNavHost(
         composable(ROUTE_LOGIN) {
             LoginScreen(navController = navController)
         }
-        composable(ROUTE_HOME) {
-            HomeScreen(navController = navController)
+        composable(ROUTE_REGISTER) {
+            RegisterScreen(navController = navController)
+        }
+        composable(ROUTE_DASHBOARD) {
+            DashboardScreen(navController = navController)
         }
     }
 }
