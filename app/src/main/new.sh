@@ -1,0 +1,1 @@
+git remote set-url origin https://nicoleadira:PASTE_TOKEN_HERE@github.com/nicoleadira/catering.git

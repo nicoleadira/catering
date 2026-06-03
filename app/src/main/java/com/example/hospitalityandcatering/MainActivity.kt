@@ -5,8 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.navigation.compose.rememberNavController
+import com.example.hospitalityandcatering.navigation.AppNavGraph
 import com.example.hospitalityandcatering.ui.theme.HospitalityAndCateringTheme
-import navigation.MediaHubNavGraph
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             HospitalityAndCateringTheme {
                 val navController = rememberNavController()
-                MediaHubNavGraph(navController = navController)
+                AppNavGraph(navController = navController)
             }
         }
     }

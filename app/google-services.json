@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "82321420538",
+    "project_id": "mediahub-cc3cc",
+    "storage_bucket": "mediahub-cc3cc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:82321420538:android:a3ce356ee6384604e29943",
+        "android_client_info": {
+          "package_name": "com.example.mediahub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkNzvziL2FdmH2X9z1RVDPowUEm2h4sQU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
