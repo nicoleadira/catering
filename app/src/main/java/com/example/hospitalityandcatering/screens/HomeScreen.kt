@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
@@ -22,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.hospitalityandcatering.navigation.Screen
+import com.google.firebase.auth.FirebaseAuth
 
 data class ServiceItem(
     val title: String,
@@ -33,6 +33,9 @@ data class ServiceItem(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(navController: NavController) {
+    val auth = FirebaseAuth.getInstance()
+    val currentUser = auth.currentUser
+    
     val services = listOf(
         ServiceItem("Luxury Suites", "Elegant rooms with breathtaking views", Icons.Default.Bed, Color(0xFF8B6E32)),
         ServiceItem("Gourmet Catering", "Custom menus for your special occasions", Icons.Default.Restaurant, Color(0xFF00695C)),
@@ -54,7 +57,12 @@ fun HomeScreen(navController: NavController) {
                 },
                 actions = {
                     IconButton(
-                        onClick = { navController.navigate(Screen.Login.route) },
+                        onClick = { 
+                            auth.signOut()
+                            navController.navigate(Screen.Login.route) {
+                                popUpTo(Screen.Home.route) { inclusive = true }
+                            }
+                        },
                         modifier = Modifier.padding(end = 8.dp)
                     ) {
                         Icon(
@@ -83,6 +91,12 @@ fun HomeScreen(navController: NavController) {
             item {
                 Column(modifier = Modifier.padding(bottom = 12.dp)) {
                     Text(
+                        text = "Hello, ${currentUser?.email?.split("@")?.get(0) ?: "Guest"}",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
                         text = "Excellence Guaranteed",
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Black,
@@ -97,7 +111,9 @@ fun HomeScreen(navController: NavController) {
             }
 
             items(services) { service ->
-                ServiceCard(service)
+                ServiceCard(service) {
+                    navController.navigate(Screen.ServiceDetail.createRoute(service.title))
+                }
             }
             
             item {
@@ -128,11 +144,11 @@ fun HomeScreen(navController: NavController) {
 }
 
 @Composable
-fun ServiceCard(service: ServiceItem) {
+fun ServiceCard(service: ServiceItem, onClick: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { /* Handle click */ },
+            .clickable { onClick() },
         shape = RoundedCornerShape(24.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White)

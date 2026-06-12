@@ -27,5 +27,9 @@ fun AppNavGraph(navController: NavHostController) {
         composable(route = Screen.Home.route) {
             HomeScreen(navController)
         }
+        composable(route = Screen.ServiceDetail.route) { backStackEntry ->
+            val title = backStackEntry.arguments?.getString("title") ?: ""
+            ServiceDetailScreen(navController, title)
+        }
     }
 }
